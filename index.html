@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182b27">
+  <meta name="description" content="오늘의 마음과 상황에 맞는 성경 말씀과 묵상을 찾아보세요.">
+  <title>말씀 찾기 AI | 오늘의 말씀과 묵상</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="말씀 찾기 AI 홈">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span><strong>말씀 찾기 AI</strong><small>WORD & REFLECTION</small></span>
+      </a>
+      <nav class="top-nav" aria-label="주요 메뉴">
+        <button class="nav-button is-active" data-tab="recommend">말씀 찾기</button>
+        <button class="nav-button" data-tab="history">말씀 보관함 <span id="historyCount" class="count-badge">0</span></button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-kicker"><span></span> A MOMENT WITH THE WORD</div>
+        <h1>마음이 머무는 곳에<br><em>말씀의 빛</em>을 비춥니다.</h1>
+        <p>오늘의 마음과 상황을 들려주세요.<br class="desktop-only"> 당신의 하루를 돌아볼 성경 말씀과 묵상을 함께 찾아드립니다.</p>
+        <div class="hero-ornament" aria-hidden="true">❧</div>
+      </section>
+
+      <section id="recommendView" class="view-section">
+        <div class="content-card prompt-card">
+          <div class="section-heading">
+            <div><span class="eyebrow">YOUR STORY</span><h2>오늘 어떤 마음으로 지내고 있나요?</h2></div>
+            <span class="heading-symbol" aria-hidden="true">✧</span>
+          </div>
+          <p class="muted intro-copy">기쁨과 감사, 걱정과 고민까지 편안하게 적어주세요. 정답을 찾기보다 말씀 안에서 마음을 돌아보는 시간을 만들어 드립니다.</p>
+          <div class="example-area">
+            <span class="field-label">이런 주제로 시작할 수 있어요</span>
+            <div class="chips">
+              <button class="chip" data-example="새로운 도전과 업무 부담감으로 불안하고 마음이 무겁습니다.">불안과 부담</button>
+              <button class="chip" data-example="소중한 사람과 오해가 생겼습니다. 관계를 회복할 지혜가 필요합니다.">관계와 용서</button>
+              <button class="chip" data-example="지친 일상 속에서 평안과 쉼을 얻고 싶습니다.">쉼과 평안</button>
+              <button class="chip" data-example="진로와 미래가 불확실해 두렵습니다.">진로와 미래</button>
+              <button class="chip" data-example="오늘 하루의 은혜에 감사하며 기쁨을 나누고 싶습니다.">감사와 기쁨</button>
+              <button class="chip" data-example="외롭고 마음을 나눌 사람이 필요한 것 같습니다.">외로움과 위로</button>
+            </div>
+          </div>
+          <label class="field-label" for="situationInput">나의 이야기</label>
+          <textarea id="situationInput" maxlength="2000" rows="5" placeholder="예: 중요한 결정을 앞두고 두려운 마음이 듭니다. 주님이 주시는 용기와 지혜의 말씀을 듣고 싶어요."></textarea>
+          <div class="form-footer">
+            <span id="charCount" class="muted small">0 / 2,000</span>
+            <button id="submitButton" class="primary-button"><span>말씀 찾기</span><span aria-hidden="true">→</span></button>
+          </div>
+          <p class="privacy-note">작성한 이야기는 이 기기의 브라우저에서 요청에 사용되며, 보관함은 현재 기기에 저장됩니다. 민감한 개인정보는 입력하지 않는 것을 권장합니다.</p>
+        </div>
+
+        <div id="loadingPanel" class="content-card loading-panel" hidden aria-live="polite">
+          <div class="loader"></div><strong>당신의 이야기에 어울리는 말씀을 찾고 있어요.</strong><p class="muted small">잠시만 기다려 주세요.</p>
+        </div>
+
+        <article id="resultPanel" class="result-card" hidden aria-live="polite">
+          <div class="result-topline"><span id="resultTag" class="theme-tag">오늘의 묵상</span><div class="result-actions">
+            <button id="audioButton" class="quiet-button">▷ 낭독</button><button id="copyButton" class="quiet-button">복사</button>
+          </div></div>
+          <span class="eyebrow light-eyebrow">TODAY'S REFLECTION</span>
+          <h2 id="resultTitle" class="result-title">오늘의 묵상</h2>
+          <div class="verse-panel"><span class="eyebrow light-eyebrow">BIBLE VERSE</span><div id="verseReference" class="verse-reference"></div><blockquote id="verseText"></blockquote></div>
+          <div class="reflection-block"><span class="eyebrow light-eyebrow">REFLECTION</span><div id="reflectionBody" class="reflection-body"></div></div>
+          <div id="praisePanel" class="praise-panel" hidden><div><span class="eyebrow light-eyebrow">WORSHIP</span><h3 id="praiseTitle"></h3><p id="praiseArtist"></p><p id="praiseReason" class="praise-reason"></p></div><a id="youtubeLink" class="youtube-link" target="_blank" rel="noopener noreferrer">찬양 듣기 ↗</a></div>
+          <p class="disclaimer">AI가 생성한 묵상 및 추천입니다. 성경 본문과 해석은 사용 중인 성경 번역본 및 교회의 가르침과 함께 확인해 주세요.</p>
+        </article>
+      </section>
+
+      <section id="historyView" class="view-section" hidden>
+        <div class="section-heading history-heading"><div><span class="eyebrow">MY ARCHIVE</span><h2>나의 말씀 보관함</h2><p class="muted">이 기기에 저장한 묵상 기록을 다시 살펴보세요.</p></div><button id="clearHistoryButton" class="text-button">전체 삭제</button></div>
+        <div id="historyList" class="history-list"></div>
+        <div id="emptyHistory" class="empty-state"><span>✧</span><strong>아직 저장된 말씀이 없습니다.</strong><p class="muted">말씀 찾기를 통해 첫 묵상을 시작해 보세요.</p></div>
+      </section>
+
+      <section id="donationSection" class="donation-section" hidden>
+        <div class="donation-mark" aria-hidden="true">♡</div>
+        <span class="eyebrow">SUPPORT THIS PROJECT</span>
+        <h2>말씀을 나누는 여정에<br>함께해 주세요.</h2>
+        <p>후원은 서비스 운영과 개선을 위해 사용됩니다.<br>자발적인 마음으로 함께해 주셔서 감사합니다.</p>
+        <div class="account-card"><span id="donationBank"></span><strong id="donationAccount"></strong><span id="donationHolder"></span><button id="copyAccountButton" class="account-copy">계좌번호 복사</button></div>
+        <small class="donation-notice">후원은 자율적으로 참여하실 수 있으며, 후원금 사용 내역과 문의처는 운영 주체가 별도로 안내합니다.</small>
+      </section>
+    </main>
+
+    <footer class="site-footer"><div class="footer-brand">말씀 찾기 AI</div><p>말씀을 읽고, 마음을 돌아보고, 오늘을 살아갑니다.</p><small>© <span id="year"></span> Word & Reflection. All rights reserved.</small></footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="confirmDialog" class="confirm-dialog"><form method="dialog"><h3>보관함을 비울까요?</h3><p>저장된 묵상 기록이 이 기기에서 삭제됩니다.</p><div class="dialog-actions"><button value="cancel" class="quiet-button">취소</button><button value="confirm" class="danger-button">전체 삭제</button></div></form></dialog>
+</body>
+</html>
