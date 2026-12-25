@@ -6,10 +6,10 @@ export const CONFIG = Object.freeze({
   maxInputLength: 2000,
   historyStorageKey: "bible_app_history", // 기존 이용자 데이터 호환을 위해 유지
   maxHistoryItems: 100,
-  donation: {
-    enabled: true, // 실제 계좌 정보 입력 후 true로 변경
-    bank: "가짜뱅크",
-    account: "0000-0000-0000",
-    holder: "테스트"
-  }
+   donation: {
+   enabled: true,
+   bank: "은행명",
+   account: "계좌번호",
+   holder: "예금주"
+ }
 });
