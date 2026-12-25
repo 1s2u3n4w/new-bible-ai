@@ -8,8 +8,8 @@ export const CONFIG = Object.freeze({
   maxHistoryItems: 100,
    donation: {
    enabled: true,
-   bank: "은행명",
-   account: "계좌번호",
-   holder: "예금주"
+   bank: "토스뱅크",
+   account: "1908-6601-0186",
+   holder: "우**"
  }
 });
