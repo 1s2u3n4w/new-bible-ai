@@ -8,8 +8,8 @@ export const CONFIG = Object.freeze({
   maxHistoryItems: 100,
   donation: {
     enabled: true, // 실제 계좌 정보 입력 후 true로 변경
-    bank: "토스뱅크",
-    account: "1234-5678-1234",
-    holder: "우선우"
+    bank: "가짜뱅크",
+    account: "0000-0000-0000",
+    holder: "테스트"
   }
 });
